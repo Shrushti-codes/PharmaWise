@@ -43,11 +43,11 @@ export default function RegisterPage() {
         body: JSON.stringify({ email, password }),
       });
 
-const responseText = await response.text();
+      const responseText = await response.text();
 
-if (!response.ok) {
-  throw new Error(responseText || "Registration failed.");
-}
+      if (!response.ok) {
+        throw new Error(responseText || "Registration failed.");
+      }
 
       setSuccess("Account created successfully! Redirecting to login...");
 
@@ -63,9 +63,16 @@ if (!response.ok) {
     }
   }
 
+  const inputStyle =
+    "w-full rounded-lg border border-slate-300 bg-white p-3 text-base text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100";
+
+  const labelStyle =
+    "mb-2 block font-medium text-slate-700";
+
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-100 p-5">
-      <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-lg">
+    <main className="flex min-h-screen items-center justify-center bg-slate-100 p-4 sm:p-5">
+      <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-lg sm:p-8">
+
         <h1 className="mb-2 text-3xl font-bold text-slate-800">
           PharmaWise
         </h1>
@@ -75,20 +82,27 @@ if (!response.ok) {
         </p>
 
         <form onSubmit={handleRegister} className="space-y-5">
+
           <div>
-            <label className="mb-2 block font-medium">Email</label>
+            <label className={labelStyle}>
+              Email
+            </label>
+
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email"
-              className="w-full rounded-lg border border-slate-300 p-3"
+              className={inputStyle}
             />
           </div>
 
           <div>
-            <label className="mb-2 block font-medium">Password</label>
+            <label className={labelStyle}>
+              Password
+            </label>
+
             <input
               type="password"
               required
@@ -96,21 +110,22 @@ if (!response.ok) {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Create a password"
-              className="w-full rounded-lg border border-slate-300 p-3"
+              className={inputStyle}
             />
           </div>
 
           <div>
-            <label className="mb-2 block font-medium">
+            <label className={labelStyle}>
               Confirm Password
             </label>
+
             <input
               type="password"
               required
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder="Re-enter your password"
-              className="w-full rounded-lg border border-slate-300 p-3"
+              className={inputStyle}
             />
           </div>
 
@@ -129,20 +144,24 @@ if (!response.ok) {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-blue-600 p-3 font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
+            className="w-full rounded-lg bg-blue-600 p-3 font-semibold text-white transition hover:bg-blue-700 disabled:opacity-60"
           >
             {loading ? "Creating account..." : "Create Account"}
           </button>
+
         </form>
 
         <p className="mt-6 text-center text-sm text-slate-600">
           Already have an account?{" "}
-          <a href="/login" className="font-semibold text-blue-600">
+          <a
+            href="/login"
+            className="font-semibold text-blue-600 hover:text-blue-700"
+          >
             Login
           </a>
         </p>
+
       </div>
     </main>
   );
 }
-
