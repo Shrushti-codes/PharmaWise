@@ -469,9 +469,15 @@ export default function Home() {
       {/* Sidebar */}
       <aside className="fixed left-0 top-0 z-20 hidden h-screen w-64 flex-col bg-slate-900 p-6 text-white md:flex">
         <div className="mb-10 px-3 py-2">
-  <h1 className="text-2xl font-bold tracking-wide text-white">
+  <div className="mb-10 px-3 py-2">
+  <h1 className="text-2xl font-bold tracking-wide text-teal-600">
     PharmaWise
   </h1>
+
+  <p className="mt-1 text-xs font-medium tracking-wide text-gray-300">
+    Smart Pharmacy Management
+  </p>
+</div>
 </div>
 
         <nav className="mt-12 flex-1 space-y-2">
