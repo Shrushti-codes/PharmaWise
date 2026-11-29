@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 
 const API_URL =
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
@@ -73,9 +74,17 @@ export default function RegisterPage() {
     <main className="flex min-h-screen items-center justify-center bg-slate-100 p-4 sm:p-5">
       <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-lg sm:p-8">
 
-        <h1 className="mb-2 text-3xl font-bold text-slate-800">
-          PharmaWise
-        </h1>
+        <div className="mb-4 flex justify-center">
+  <Image
+    src="/pharmawise-logo.png"
+    alt="PharmaWise Logo"
+    width={220}
+    height={120}
+    className="h-auto w-52 object-contain"
+    priority
+  />
+</div>
+
 
         <p className="mb-8 text-slate-500">
           Create your pharmacy account.

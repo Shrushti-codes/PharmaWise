@@ -468,7 +468,7 @@ export default function Home() {
     <div className="min-h-screen bg-slate-100">
       {/* Sidebar */}
       <aside className="fixed left-0 top-0 z-20 hidden h-screen w-64 flex-col bg-slate-900 p-6 text-white md:flex">
-        <div className="flex justify-center">
+        <div className="flex justify-center rounded-xl bg-white p-3">
   <Image
     src="/pharmawise-logo.png"
     alt="PharmaWise Logo"
