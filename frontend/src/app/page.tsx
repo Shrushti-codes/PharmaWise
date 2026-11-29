@@ -2,7 +2,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import Image from "next/image";
+
 
 const API_URL = (
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080"
@@ -468,15 +468,10 @@ export default function Home() {
     <div className="min-h-screen bg-slate-100">
       {/* Sidebar */}
       <aside className="fixed left-0 top-0 z-20 hidden h-screen w-64 flex-col bg-slate-900 p-6 text-white md:flex">
-        <div className="flex justify-center rounded-xl bg-white p-3">
-  <Image
-    src="/pharmawise-logo.png"
-    alt="PharmaWise Logo"
-    width={200}
-    height={120}
-    className="h-auto w-full object-contain"
-    priority
-  />
+        <div className="mb-10 px-3 py-2">
+  <h1 className="text-2xl font-bold tracking-wide text-white">
+    PharmaWise
+  </h1>
 </div>
 
         <nav className="mt-12 flex-1 space-y-2">
