@@ -465,124 +465,138 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-100">
-      {/* Sidebar */}
-      <aside className="fixed left-0 top-0 z-20 hidden h-screen w-64 flex-col bg-slate-900 p-6 text-white md:flex">
-        <div className="mb-10 px-3 py-2">
-  <div className="mb-10 px-3 py-2">
-  <div className="mb-10 px-3 py-2">
-  <h1 className="text-2xl font-bold tracking-wide text-teal-600">
-    PharmaWise
-  </h1>
+   
 
-  <p className="mt-1 text-sm font-bold text-white">
-    Smart Pharmacy Management
-  </p>
-</div>
-</div>
-</div>
+<div className="min-h-screen bg-slate-100">
 
-        <nav className="mt-12 flex-1 space-y-2">
-          {navItems.map((item) => (
-            <button
-              key={item.id}
-              onClick={() =>
-  item.id === "stock"
-    ? openForm("stock")
-    : goToSection(item.id)
-}
-              className={`w-full rounded-lg px-4 py-3 text-left transition ${
-                activeSection === item.id
-                  ? "bg-teal-600 text-white"
-                  : "text-slate-300 hover:bg-slate-800"
-              }`}
-            >
-              <span className="mr-3">{item.icon}</span>
-              {item.label}
-            </button>
-          ))}
-        </nav>
+  {/* Sidebar */}
+  <aside className="fixed left-0 top-0 z-20 hidden h-screen w-64 flex-col bg-slate-900 p-6 text-white md:flex">
 
-        <div>
-          <button
-            onClick={handleLogout}
-            className="w-full rounded-lg border border-slate-700 px-4 py-3 text-left text-slate-300 hover:bg-slate-800"
-          >
-            ↪ Logout
-          </button>
-          <p className="mt-5 text-xs text-slate-500">PharmaWise v1.0</p>
-        </div>
-      </aside>
+    {/* Logo */}
+    <div className="mb-10 px-0 py-2">
+      <h1 className="text-2xl font-bold tracking-wide text-teal-400">
+        PharmaWise
+      </h1>
 
-      {/* Main Content */}
-      <main className="min-h-screen p-4 md:ml-64 md:p-8">
-        <header
-          id="dashboard"
-          className="mb-8 scroll-mt-6"
+      <p className="mt-2 text-sm font-normal text-slate-400 whitespace-nowrap">
+        Smart Pharmacy Management
+      </p>
+    </div>
+
+    {/* Navigation */}
+    <nav className="mt-12 flex-1 space-y-2">
+      {navItems.map((item) => (
+        <button
+          key={item.id}
+          onClick={() =>
+            item.id === "stock"
+              ? openForm("stock")
+              : goToSection(item.id)
+          }
+          className={`w-full rounded-lg px-4 py-3 text-left transition ${
+            activeSection === item.id
+              ? "bg-teal-600 text-white"
+              : "text-slate-300 hover:bg-slate-800"
+          }`}
         >
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <h2 className="text-3xl font-bold text-slate-800">
-                Dashboard
-              </h2>
-              <p className="mt-2 text-slate-500">
-                Welcome to your pharmacy inventory overview.
-              </p>
-            </div>
+          <span className="mr-3">{item.icon}</span>
+          {item.label}
+        </button>
+      ))}
+    </nav>
 
-            <button
-              onClick={handleLogout}
-              className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-slate-700 hover:bg-slate-50 md:hidden"
-            >
-              Logout
-            </button>
-          </div>
+    {/* Logout */}
+    <div>
+      <button
+        onClick={handleLogout}
+        className="w-full rounded-lg border border-slate-700 px-4 py-3 text-left text-slate-300 hover:bg-slate-800"
+      >
+        ↪ Logout
+      </button>
 
-          {/* Mobile Navigation */}
-          <div className="mt-5 flex gap-2 overflow-x-auto pb-2 md:hidden">
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => goToSection(item.id)}
-                className="shrink-0 rounded-lg bg-slate-800 px-4 py-2 text-sm text-white"
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
+      <p className="mt-5 text-xs text-slate-500">
+        PharmaWise v1.0
+      </p>
+    </div>
 
-          <div className="mt-6 flex flex-wrap gap-3">
-            <button
-              onClick={() => openForm("medicine")}
-              className="rounded-lg bg-teal-600 px-5 py-3 font-medium text-white hover:bg-teal-700"
-            >
-              + Add Medicine
-            </button>
+  </aside>
 
-            <button
-              onClick={() => openForm("batch")}
-              className="rounded-lg bg-teal-600 px-5 py-3 font-medium text-white hover:bg-teal-700"
-            >
-              + Add Batch
-            </button>
+  {/* Main Content */}
+  <main className="min-h-screen p-4 md:ml-64 md:p-8">
 
-            <button
-              onClick={() => openForm("stock")}
-              className="rounded-lg bg-orange-600 px-5 py-3 font-medium text-white hover:bg-orange-700"
-            >
-              - Deduct Stock
-            </button>
+    <header id="dashboard" className="mb-8 scroll-mt-6">
 
-            <button
-              onClick={() =>
-                refreshData().catch((err) => setError(err.message))
-              }
-              className="rounded-lg border border-slate-300 bg-white px-5 py-3 text-slate-700 hover:bg-slate-50"
-            >
-              ↻ Refresh
-            </button>
-          </div>
-        </header>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 className="text-3xl font-bold text-slate-800">
+            Dashboard
+          </h2>
+
+          <p className="mt-2 text-slate-500">
+            Welcome to your pharmacy inventory overview.
+          </p>
+        </div>
+
+        <button
+          onClick={handleLogout}
+          className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-slate-700 hover:bg-slate-50 md:hidden"
+        >
+          Logout
+        </button>
+      </div>
+
+      {/* Mobile Navigation */}
+      <div className="mt-5 flex gap-2 overflow-x-auto pb-2 md:hidden">
+        {navItems.map((item) => (
+          <button
+            key={item.id}
+            onClick={() => goToSection(item.id)}
+            className="shrink-0 rounded-lg bg-slate-800 px-4 py-2 text-sm text-white"
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Dashboard Actions */}
+      <div className="mt-6 flex flex-wrap gap-3">
+
+        <button
+          onClick={() => openForm("medicine")}
+          className="rounded-lg bg-teal-600 px-5 py-3 font-medium text-white hover:bg-teal-700"
+        >
+          + Add Medicine
+        </button>
+
+        <button
+          onClick={() => openForm("batch")}
+          className="rounded-lg bg-teal-600 px-5 py-3 font-medium text-white hover:bg-teal-700"
+        >
+          + Add Batch
+        </button>
+
+        <button
+          onClick={() => openForm("stock")}
+          className="rounded-lg bg-orange-600 px-5 py-3 font-medium text-white hover:bg-orange-700"
+        >
+          - Deduct Stock
+        </button>
+
+        <button
+          onClick={() =>
+            refreshData().catch((err) => setError(err.message))
+          }
+          className="rounded-lg border border-slate-300 bg-white px-5 py-3 text-slate-700 hover:bg-slate-50"
+        >
+          ↻ Refresh
+        </button>
+
+      </div>
+    </header>
+
+    
+
+
 
         {/* Dashboard Statistics */}
         <section className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
